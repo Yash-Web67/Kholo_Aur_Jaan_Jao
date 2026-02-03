@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  overflow:hidden;
+}
+
+.overlay{
+  background: rgba(0,0,0,0.55);
+  padding:40px 25px;
+  border-radius:20px;
+  max-width:500px;
+  box-shadow:0 0 20px rgba(255,0,100,0.6);
+}
+
+h1{
+  font-size:2.5rem;
+  color:#ff4d6d;
+  margin-bottom:20px;
+}
+
+.shayari{
+  font-size:1.2rem;
+  line-height:1.7;
+  margin-bottom:25px;
+  font-style:italic;
+}
+
+.rose{
+  font-size:3rem;
+  margin:15px 0;
+}
+
+.buttons{
+  margin-top:20px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:1.1rem;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+}
+
+#yes:hover{
+  background:#ff1f4b;
+}
+
+#no:hover{
+  transform:translateX(20px);
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:#ff4d6d;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1;}
+  100%{ transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <h1>Will You Be My Valentine? 💘</h1>
+
+  <div class="rose">🌹🌹🌹</div>
+
+  <div class="shayari">
+    "Tum muskurate ho to din roshan ho jaata hai,<br>
+    Tum saath ho to har pal khaas ho jaata hai.<br>
+    Is Valentine bas itna kehna hai,<br>
+    Mera har Valentine sirf tum ho jaata hai." ❤️
+  </div>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 💖</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <p id="message" style="margin-top:20px;font-size:1.3rem;"></p>
+</div>
+
+<script>
+function yesClicked(){
+  document.getElementById("message").innerHTML = 
+  "Yay! You just made my day! 💕🌹 Happy Valentine's Day!";
+}
+
+// create floating hearts
+for(let i=0;i<25;i++){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.animationDuration = (3 + Math.random()*5) + "s";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
